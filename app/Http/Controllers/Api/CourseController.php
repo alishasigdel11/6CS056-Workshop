@@ -8,39 +8,55 @@ use App\Http\Requests\Course\UpdateCourseRequest;
 use App\Http\Resources\CourseResource;
 use App\Models\Course;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Gate;
 
 class CourseController extends Controller
 {
-    public function index()
-    {
-        return CourseResource::collection(Course::all());
+   public function index()
+{
+    $user = auth()->user();
+
+    if ($user->role === 'admin') {
+        $courses = Course::all();
+    } else {
+        $courses = $user->courses;
     }
+
+    return CourseResource::collection($courses);
+}
 
     public function store(StoreCourseRequest $request)
-    {
-        $course = Course::create($request->validated());
+{
+    $course = $request->user()
+        ->courses()
+        ->create($request->validated());
 
-        return (new CourseResource($course))
-            ->response()
-            ->setStatusCode(201);
-    }
+    return (new CourseResource($course))
+        ->response()
+        ->setStatusCode(201);
+}
 
-    public function show(Course $course)
-    {
-        return new CourseResource($course);
-    }
+   public function show(Course $course)
+{
+    Gate::authorize('manage-course', $course);
+
+    return new CourseResource($course);
+}
 
     public function update(UpdateCourseRequest $request, Course $course)
-    {
-        $course->update($request->validated());
+{
+    Gate::authorize('manage-course', $course);
 
-        return new CourseResource($course->fresh());
-    }
+    $course->update($request->validated());
 
-    public function destroy(Course $course): JsonResponse
-    {
-        $course->delete();
+    return new CourseResource($course->fresh());
+}
+   public function destroy(Course $course): JsonResponse
+{
+    Gate::authorize('manage-course', $course);
 
-        return response()->json(null, 204);
-    }
+    $course->delete();
+
+    return response()->json(null, 204);
+}
 }
