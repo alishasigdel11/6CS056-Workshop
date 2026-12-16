@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html>
 
 <head>
     <title>@yield('title', 'Training Institute')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
 <body>

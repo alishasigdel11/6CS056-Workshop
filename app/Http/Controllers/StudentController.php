@@ -5,17 +5,29 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreStudentRequest;
 use App\Http\Requests\UpdateStudentRequest;
 use App\Models\Student;
+use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
     public function index()
-    {
-        $students = Student::all();
+{
+    return view('student.list');
+}
 
-        return view('student.list', [
-            'students' => $students,
-        ]);
-    }
+    public function data(Request $request)
+{
+    $search = $request->input('search', '');
+
+    $students = Student::where('name', 'like', '%' . $search . '%')
+        ->orWhere('email', 'like', '%' . $search . '%')
+        ->paginate(5);
+
+    return response()->json([
+        'students' => $students->items(),
+        'current_page' => $students->currentPage(),
+        'last_page' => $students->lastPage(),
+    ]);
+}
 
     public function create()
     {
