@@ -1,39 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Training Institute</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
 
-    <h2>Login</h2>
+<body class="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-8">
 
-    @if ($errors->any())
-        <div style="color: red;">
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
+    <div class="w-full max-w-md rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-    <form method="POST" action="/login">
-        @csrf
-
-        <div>
-            <label>Email:</label>
-            <input type="email" name="email" value="{{ old('email') }}" required>
+        <div class="mb-6 text-center">
+            <h2 class="text-3xl font-bold text-gray-900">Login</h2>
+            <p class="mt-2 text-sm text-gray-600">
+                Sign in to access your Training Institute account.
+            </p>
         </div>
 
-        <div>
-            <label>Password:</label>
-            <input type="password" name="password" required>
-        </div>
+        @if ($errors->any())
+            <div class="mb-5 rounded-md border border-red-300 bg-red-100 px-4 py-3 text-sm text-red-700">
+                @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
 
-        <button type="submit">Login</button>
-    </form>
+        <form method="POST" action="/login" class="space-y-5">
+            @csrf
 
-    <p>Don't have an account?
-        <a href="/register">Register here</a>
-    </p>
+            <div>
+                <label for="email" class="mb-2 block text-sm font-medium text-gray-700">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    required
+                    class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    placeholder="Enter your email"
+                >
+            </div>
+
+            <div>
+                <label for="password" class="mb-2 block text-sm font-medium text-gray-700">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                    class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    placeholder="Enter your password"
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="w-full rounded-md bg-blue-600 px-4 py-2.5 font-medium text-white hover:bg-blue-700"
+            >
+                Login
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Don't have an account?
+            <a href="/register" class="font-medium text-blue-600 hover:text-blue-800 hover:underline">
+                Register here
+            </a>
+        </p>
+
+    </div>
 
 </body>
 </html>
